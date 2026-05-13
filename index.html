@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    body {
+        min-height: 100vh;
+        background-color: lightblue;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+    }
+
+    .container {
+        width: 900px;
+        height: 700px;
+        background-color: cornflowerblue;
+        border-radius: 10px;
+    }
+
+    .top {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px;
+        border-bottom: 1px solid white;
+    }
+
+    button {
+        height: 40px;
+        border-radius: 50px;
+        background-color: lightblue;
+        border: none;
+        color: cornflowerblue;
+    }
+
+    p {
+        text-align: center;
+    }
+</style>
+
+<body>
+    <div class="container">
+        <div class="top">
+            <h2>Random Poem</h2>
+            <button>Show Random Poem</button>
+        </div>
+        <p class="poem"></p>
+    </div>
+
+    <script>
+        const btn = document.querySelector("button");
+        const p = document.querySelector("p");
+
+        async function showPoem() {
+
+            const response = await fetch("https://poetrydb.org/random");
+            const data = await response.json();
+
+            p.innerText = data[0].lines.join("\n");
+        }
+
+        btn.addEventListener("click", showPoem);
+    </script>
+</body>
+
+</html>
